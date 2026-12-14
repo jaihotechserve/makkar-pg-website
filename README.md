@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Makkar PG — Website with Interactive 3D Virtual Tour (Chandigarh – Mohali)
 
 A complete, static, responsive hospitality website built with **HTML5, CSS3, Vanilla JavaScript (ES6+), and Bootstrap 5.3**, now featuring your real Makkar PG room & washroom photography and an **Interactive 3D Virtual Tour + 3D Isometric Dollhouse Floorplan**. No build tools, Node.js, or backend required — open `index.html` directly in any browser or deploy to any static host.
@@ -22,3 +23,6 @@ Open `js/config.js` in any text editor to update:
 3. **3D Virtual Tour Hotspots & Scenes**: Edit `tour3d.scenes[]` to add more rooms, adjust hotspot `x`/`y` percentages, or add descriptions.
 4. **Room Tariffs & Availability**: Edit `rooms[]` (`priceLabel`, `availabilityLabel`, `facilities`, `images`).
 5. **Weekly Dining Menu & Social Links**: Update `food.weeklyMenu`, `social.*`, and `contact.googleReviewsUrl`.
+=======
+makkar website
+>>>>>>> 66c0f975ca28120b9e11709692fae2d1265fbd69
