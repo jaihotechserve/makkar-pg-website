@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="Makkar PG Logo">
+  <rect x="2" y="6" width="36" height="36" rx="4" stroke="#B9785D" stroke-width="1.75" fill="#FAF8F3"/>
+  <path d="M10 32V19L20 12L30 19V32" stroke="#353535" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 32V24H24V32" stroke="#B9785D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="26" font-family="Georgia, 'Playfair Display', serif" font-size="21" font-weight="600" fill="#353535" letter-spacing="0.02em">Makkar PG</text>
+  <text x="49" y="38" font-family="'DM Sans', Arial, sans-serif" font-size="9.5" font-weight="500" fill="#879078" letter-spacing="0.16em">CHANDIGARH · MOHALI</text>
+</svg>

@@ -1,0 +1,461 @@
+/* ==========================================================================
+   MAKKAR PG — INTERACTIVE 3D VIRTUAL TOUR & DOLLHOUSE FLOORPLAN
+   Hardware-accelerated CSS3 3D Perspective + Vanilla JS Camera Rig
+   ========================================================================== */
+
+.tour3d-shell {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.tour3d-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--bg-cream);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.tour3d-scene-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tour3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+.tour3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tour3d-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-white);
+  color: var(--text-charcoal);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tour3d-btn:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta-dark);
+}
+
+.tour3d-btn.active {
+  background-color: var(--text-charcoal);
+  border-color: var(--text-charcoal);
+  color: #FFFFFF;
+}
+
+/* Main 3D Perspective Viewport */
+.tour3d-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 62vh, 620px);
+  background: radial-gradient(circle at 50% 45%, #F3EEE5 0%, #E8DFD1 100%);
+  overflow: hidden;
+  perspective: 1150px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.tour3d-viewport:active {
+  cursor: grabbing;
+}
+
+/* 3D Camera Plane */
+.tour3d-stage {
+  position: absolute;
+  inset: -6%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: opacity 0.35s ease;
+}
+
+.tour3d-stage.transitioning {
+  opacity: 0.15;
+}
+
+.tour3d-backdrop-blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(0.92);
+  transform: scale(1.12);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.tour3d-photo-plane {
+  position: absolute;
+  inset: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.tour3d-photo-frame {
+  position: relative;
+  height: 100%;
+  max-width: 92%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  box-shadow: 0 32px 70px -18px rgba(35, 28, 22, 0.38);
+  transform-style: preserve-3d;
+  background-color: #2A2622;
+}
+
+.tour3d-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  display: block;
+}
+
+/* Subtle 3D Architectural Edge Depth */
+.tour3d-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+/* Interactive 3D Floating Hotspots */
+.tour3d-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%) translateZ(42px);
+  z-index: 5;
+  background: rgba(250, 248, 243, 0.94);
+  color: var(--text-charcoal);
+  border: 1.5px solid var(--accent-terracotta);
+  border-radius: 999px;
+  padding: 0.36rem 0.72rem 0.36rem 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: 0 10px 24px rgba(53, 53, 53, 0.24);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.2s ease, color 0.2s ease;
+}
+
+.tour3d-hotspot:hover {
+  transform: translate(-50%, -50%) translateZ(56px) scale(1.06);
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+}
+
+.tour3d-hotspot.walk-pin {
+  border-color: var(--accent-olive-dark);
+}
+
+.tour3d-hotspot.walk-pin:hover {
+  background-color: var(--accent-olive-dark);
+  border-color: var(--accent-olive-dark);
+  color: #FFFFFF;
+}
+
+.tour3d-pin-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--accent-terracotta);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  position: relative;
+}
+
+.tour3d-hotspot.walk-pin .tour3d-pin-dot {
+  background-color: var(--accent-olive-dark);
+}
+
+.tour3d-pin-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.55;
+  animation: pulseRing 2.2s infinite ease-out;
+}
+
+/* Floating HUD Hints & Info Popover */
+.tour3d-hud-hint {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(53, 53, 53, 0.78);
+  color: #FAF8F3;
+  font-size: 0.75rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tour3d-compass {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.9);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-charcoal);
+  z-index: 12;
+  box-shadow: var(--shadow-soft);
+  pointer-events: none;
+}
+
+.tour3d-info-card {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 1.15rem;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-card);
+  z-index: 15;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.28s var(--ease-editorial);
+}
+
+.tour3d-info-card.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   3D ISOMETRIC DOLLHOUSE FLOORPLAN MODE
+   ========================================================================== */
+.dollhouse-layer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  background: radial-gradient(circle at 50% 45%, #FAF8F3 0%, #E8DFD1 100%);
+  z-index: 10;
+}
+
+.dollhouse-layer.active {
+  display: flex;
+}
+
+.dollhouse-scene {
+  width: 340px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.dh-floor-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #F8F5EE 0%, #EDE5D8 100%);
+  border: 3px solid #353535;
+  box-shadow: 0 36px 55px rgba(53, 53, 53, 0.24);
+  transform-style: preserve-3d;
+}
+
+.dh-room {
+  position: absolute;
+  border: 2px solid #8A857E;
+  background: rgba(255, 255, 255, 0.86);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.dh-room:hover,
+.dh-room.current-room {
+  background: rgba(185, 120, 93, 0.18);
+  border-color: var(--accent-terracotta);
+}
+
+/* Extruded 3D Walls */
+.dh-wall-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(to bottom, #F3EEE5, #E6DDD0);
+  border: 1px solid rgba(53, 53, 53, 0.22);
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+}
+
+.dh-wall-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 54px;
+  background: linear-gradient(to right, #EDE5D8, #E2D7C6);
+  border: 1px solid rgba(53, 53, 53, 0.22);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+.dh-room-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translateZ(26px);
+  background: rgba(53, 53, 53, 0.88);
+  color: #FAF8F3;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Miniature 3D Beds & Furniture blocks */
+.dh-bed {
+  position: absolute;
+  background: #879078;
+  border: 1.5px solid #353535;
+  transform: translateZ(10px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.14);
+}
+
+.dh-wardrobe {
+  position: absolute;
+  background: #D8C2A3;
+  border: 1.5px solid #4A3728;
+  transform: translateZ(18px);
+}
+
+/* Scene Thumbnail Filmstrip */
+.tour3d-filmstrip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--bg-ivory);
+  border-top: 1px solid var(--border-warm);
+}
+
+.tour3d-thumb {
+  flex: 0 0 155px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+}
+
+.tour3d-thumb:hover {
+  border-color: var(--accent-terracotta);
+}
+
+.tour3d-thumb.active {
+  border-color: var(--accent-terracotta);
+  background-color: var(--bg-cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.tour3d-thumb img {
+  width: 44px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tour3d-thumb-title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-charcoal);
+  line-height: 1.25;
+}
+
+.tour3d-thumb-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Subtle 3D Hover Tilt on Hero & Cards (Desktop pointer only) */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+@media (max-width: 767.98px) {
+  .tour3d-viewport {
+    height: 450px;
+  }
+  .tour3d-hotspot {
+    font-size: 0.7rem;
+    padding: 0.28rem 0.55rem 0.28rem 0.36rem;
+  }
+  .dollhouse-scene {
+    transform: scale(0.82);
+  }
+}

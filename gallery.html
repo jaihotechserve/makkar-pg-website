@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery — Makkar PG | Chandigarh &amp; Mohali</title>
+  <meta name="description" content="Browse photos of rooms, dining, food, common areas, and surroundings at Makkar PG in Chandigarh and Mohali.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span id="announcementText">Comfortable Living in Chandigarh &amp; Mohali.</span>
+      <a href="contact.html" class="announcement-cta">Enquire Today</a>
+    </div>
+  </div>
+
+  <header id="siteHeader" class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand-custom" href="index.html">
+          <img src="assets/images/branding/logo.svg" alt="Makkar PG">
+        </a>
+        <button class="navbar-toggler navbar-toggler-editorial d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavCollapse" aria-controls="mainNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavCollapse">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="rooms.html">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="tour.html">3D Tour</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="facilities.html">Facilities</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="facilities.html#food">Food &amp; Dining</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial active" href="gallery.html">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="contact.html#location">Location</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-editorial" href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a class="btn-nav-whatsapp" data-whatsapp-link href="#"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            <a class="btn-terracotta btn-nav-book" href="contact.html">Book Your Stay</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero-band">
+      <div class="container">
+        <span class="section-kicker">Photo Gallery</span>
+        <h1 class="display-headline">Inside Makkar PG.</h1>
+        <p class="lead-editorial mt-3" style="max-width:680px;">
+          Explore rooms, dining spaces, food, common areas, and property surroundings. Click any photograph to zoom and browse in lightbox view.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-white-pure">
+      <div class="container">
+        <div class="room-filter-tabs mb-4" role="group" aria-label="Filter photo gallery by category">
+          <button type="button" class="filter-pill-btn active" data-gallery-filter="all">All</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="rooms">Rooms</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="food">Food</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="dining">Dining</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="common">Common Areas</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="facilities">Facilities</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="surroundings">Surroundings</button>
+          <button type="button" class="filter-pill-btn" data-gallery-filter="exterior">Property Exterior</button>
+        </div>
+
+        <div id="masonryGalleryGrid" class="masonry-gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <img src="assets/images/branding/logo.svg" alt="Makkar PG" style="height:36px;">
+        <p class="small text-muted-warm mt-2 mb-0">Comfortable Living. A Place to Call Home.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-3 small">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="small text-muted-warm">&copy; <span data-current-year>2026</span> Makkar PG.</div>
+    </div>
+  </footer>
+
+  <div class="floating-actions">
+    <button type="button" id="backToTopBtn" class="float-btn-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+    <a class="float-btn-whatsapp" data-whatsapp-link href="#" aria-label="Enquire on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
