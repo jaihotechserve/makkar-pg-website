@@ -22,13 +22,13 @@ window.MAKKAR_CONFIG = {
   },
 
   contact: {
-    phoneDisplay: "+91 98XXX XXXXX",
-    phoneHref: "tel:+919800000000",
-    whatsappNumber: "919800000000",
+    phoneDisplay: "+91 9855829735",
+    phoneHref: "tel:+919855829735",
+    whatsappNumber: "919855829735",
     email: "enquiry@makkarpg.com",
-    address: "Sector / Phase [Update Exact House & Sector No.], Chandigarh – Mohali, Punjab",
-    googleMapsLink: "https://maps.google.com/?q=Chandigarh+Mohali+Punjab",
-    googleMapsEmbedUrl: "https://www.google.com/maps?q=Chandigarh,Punjab&output=embed",
+    address: "Sector 15, Chandigarh, India",
+    googleMapsLink: "https://maps.google.com/?q=Sector+15,+Chandigarh",
+    googleMapsEmbedUrl: "https://www.google.com/maps?q=Sector+15,Chandigarh&output=embed",
     googleReviewsUrl: ""
   },
 
